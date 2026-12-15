@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16213a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Türchen">
+<meta name="robots" content="noindex">
+<title>Acht Türchen</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <p class="kicker" id="kicker">Für dich</p>
+    <h1 id="titel">Acht Türchen</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <!-- Code eingeben (nur falls der Link ohne Code geoeffnet wurde) -->
+  <section id="screen-code" hidden>
+    <form id="code-form" class="card form">
+      <label for="code">Dein Code</label>
+      <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="xxxx-xxxx-xxxx" required>
+      <button class="big" type="submit">Los geht's</button>
+      <p class="small">Den Code hast du zusammen mit dem Link bekommen.</p>
+    </form>
+  </section>
+
+  <section id="screen-app" hidden>
+    <div class="note" id="vorschau" hidden>Vorschau: Du siehst schon alles. Jojo sieht jedes Türchen erst an seinem Tag ab 8 Uhr.</div>
+    <div class="note" id="install" hidden>Tipp: Tippe unten auf <b>Teilen</b> und dann <b>Zum Home-Bildschirm</b>. Dann kannst du morgens Bescheid bekommen, wenn ein neues Türchen offen ist.</div>
+    <div class="doors" id="doors"></div>
+
+    <div class="card push" id="push-card" hidden>
+      <div class="row">
+        <div><b>Morgens um 8 Uhr Bescheid bekommen</b><p class="small" id="push-text"></p></div>
+        <button class="btn sm" id="push-btn" type="button">Einschalten</button>
+      </div>
+      <button class="link" id="push-test" type="button" hidden>Test-Nachricht schicken</button>
+    </div>
+  </section>
+
+  <div class="msg" id="msg" hidden></div>
+</main>
+
+<!-- Ein Tuerchen in gross -->
+<div class="view" id="view" role="dialog" aria-modal="true" aria-labelledby="v-titel" hidden>
+  <div class="v-inner">
+    <button class="close" id="v-close" type="button" aria-label="Schließen">&times;</button>
+    <div class="v-foto" id="v-foto"><div class="spinner"></div></div>
+    <div class="v-text">
+      <p class="v-datum" id="v-datum"></p>
+      <h2 id="v-titel"></h2>
+      <div id="v-body"></div>
+      <p class="v-info" id="v-info" hidden></p>
+    </div>
+    <div class="v-nav">
+      <button class="btn ghost" id="v-prev" type="button">&lsaquo; Zurück</button>
+      <button class="btn ghost" id="v-next" type="button">Weiter &rsaquo;</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
